@@ -2,14 +2,14 @@
 
 Welcome to the official custom APT repository for the **[Airsailer](https://github.com/airsailer/airsailer)** cloud orchestrator ecosystem.
 
-This repository provides up-to-date packages specifically tuned for the Airsailer platform. It was originally created to solve the issue of outdated LXC versions (like LXC 5.0.3 on Ubuntu 24.04) by providing the modern **LXC 7.0 LTS** branch with full security features enabled (AppArmor, seccomp, capabilities). This allows for proper E2E testing of our system container engine, **[Sail Containers](https://github.com/airsailer/sail-containers)**.
-
-In the near future, this repository will also serve the core Airsailer platform binaries.
+This repository provides up-to-date packages specifically tuned for the Airsailer platform, including custom **LXC 7.0 LTS** and **LXCFS 7.0 LTS** builds (with AppArmor, seccomp, and capabilities enabled) alongside the **`airsailer-agent`** and **`airsailer-control`** service packages.
 
 ## 📦 Available Packages
 * `lxc` (7.0 LTS branch — Custom build with strict security features enabled)
-* `lxcfs` (7.0 LTS branch)
-* `airsailer` *(Coming Soon)*
+* `lxcfs` (7.0 LTS branch — configured with `--enable-loadavg --enable-cfs`)
+* `lxc-templates` (3.0.4)
+* `airsailer-agent` (Single-node LXC + Nginx agent with systemd service and weekly `fstrim` timer)
+* `airsailer-control` (Multi-node control plane, REST API, and embedded Admin Web UI with hardened systemd service)
 
 ## 🐧 Supported Distributions
 Currently, we provide `amd64` builds for:
@@ -36,7 +36,23 @@ echo "deb [arch=amd64 signed-by=/usr/share/keyrings/airsailer-archive-keyring.gp
 ### 3. Update APT and Install Packages
 ```bash
 sudo apt update
-sudo apt install lxc lxcfs
+# Install on every compute node:
+sudo apt install lxc lxcfs airsailer-agent
+
+# Install on the control plane host (can also be co-located on a single node):
+sudo apt install airsailer-control
+```
+
+### 4. First-Time Initialization
+```bash
+# On each compute node (interactive wizard writes /etc/airsailer/agent.json):
+sudo airsailer-agent setup --interactive --write-config=/etc/airsailer/agent.json
+sudo systemctl start airsailer-agent
+
+# On the control plane host (creates initial super_admin):
+AIRSAILER_SUPERADMIN_PASSWORD='change-me-strong-password' \
+  sudo --preserve-env=AIRSAILER_SUPERADMIN_PASSWORD -u airsailer \
+  airsailer-control reset-superadmin --email=admin@example.com --db=/var/lib/airsailer/control/control.db
 ```
 
 ---
@@ -46,14 +62,14 @@ sudo apt install lxc lxcfs
 This repository is 100% automated for transparency and reliability.
 
 1. **GitHub Actions:** Packages are automatically compiled from source inside isolated containers (`ubuntu:24.04` and `debian:trixie`) using GitHub Actions.
-2. **FPM:** Compiled binaries are packaged into Debian (`.deb`) files using [FPM](https://github.com/jordansissel/fpm).
+2. **Debian Packaging:** Compiled binaries are packaged into Debian (`.deb`) files using [FPM](https://github.com/jordansissel/fpm) (for LXC/LXCFS) and `dpkg-deb` (`scripts/build-debs.sh` for `airsailer-agent` and `airsailer-control`).
 3. **Reprepro:** The `.deb` artifacts are ingested and cryptographically signed using `reprepro`.
 4. **GitHub Pages:** The resulting static file structure is pushed to the `gh-pages` branch and served globally via GitHub Pages at `repo.airsailer.io`.
 
 ## 🌐 The Airsailer Ecosystem
 This repository is just one piece of the puzzle. Check out the rest of the stack that powers Airsailer:
 * **[Airsailer](https://github.com/airsailer/airsailer)** - The open-source Cloud Orchestrator.
-* **[Sail Containers](https://github.com/airsailer/sail-containers)** - A highly efficient, opinionated System Container Engine and Node-Level Manager for LXC, built in Crystal.
+* **[Sail Containers](https://github.com/airsailer/sail-containers)** - A highly efficient, opinionated System Container Engine and Node-Level Manager for LXC, built in Avant.
 * **[Alumna Backend](https://github.com/alumna/backend)** - High productivity, high-performance open-source backend.
 * **[Alumna SQLite](https://github.com/alumna/sqlite)** - SQLite adapter for single-node database architecture.
 

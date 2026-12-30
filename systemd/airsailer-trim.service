@@ -1,0 +1,11 @@
+[Unit]
+Description=Airsailer Weekly Container Thin-Pool fstrim
+Documentation=https://github.com/airsailer/airsailer
+After=airsailer-agent.service
+ConditionPathExists=/etc/airsailer/agent.json
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/airsailer-agent trim --config=/etc/airsailer/agent.json
+Nice=19
+IOSchedulingClass=idle

@@ -1,0 +1,32 @@
+[Unit]
+Description=Airsailer Multi-Node Control Plane & Admin UI
+Documentation=https://github.com/airsailer/airsailer
+After=network-online.target
+Wants=network-online.target
+ConditionPathExists=/etc/airsailer/control.env
+
+[Service]
+Type=simple
+User=airsailer
+Group=airsailer
+Environment="AIRSAILER_HOST=127.0.0.1"
+Environment="AIRSAILER_PORT=8080"
+EnvironmentFile=/etc/airsailer/control.env
+ExecStart=/usr/bin/airsailer-control serve --host=${AIRSAILER_HOST} --port=${AIRSAILER_PORT} --db=/var/lib/airsailer/control/control.db
+Restart=on-failure
+RestartSec=3
+LimitNOFILE=65536
+NoNewPrivileges=true
+CapabilityBoundingSet=
+ProtectSystem=strict
+ProtectHome=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictSUIDSGID=true
+LockPersonality=true
+PrivateTmp=true
+ReadWritePaths=/var/lib/airsailer/control
+
+[Install]
+WantedBy=multi-user.target
