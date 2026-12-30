@@ -1,19 +1,19 @@
 Origin: Airsailer
 Label: Airsailer Packages
 Codename: trixie
-Date: Wed, 17 Jun 2026 17:00:50 UTC
+Date: Wed, 30 Dec 2026 19:13:28 UTC
 Architectures: amd64
 Components: main
 Description: Airsailer Official Repository (Debian 13)
 MD5Sum:
- 09104802e5c826b695eb491769cfb42d 1737 main/binary-amd64/Packages
- 99dcff121fa592ed855a4b5be51ddc41 715 main/binary-amd64/Packages.gz
+ 00de15e4c6f8c04ffdd7f7bf998f323a 3958 main/binary-amd64/Packages
+ 7625c6c8722c0fc458fbc1a7bf0ad0c3 1517 main/binary-amd64/Packages.gz
  b0a5c6b166f8e47905ec459812c10c0f 135 main/binary-amd64/Release
 SHA1:
- d0fda375b9540a7468e6b8d1d8d811a9de93c473 1737 main/binary-amd64/Packages
- 277b0d112819035b51f977c3a7d92eac32868a00 715 main/binary-amd64/Packages.gz
+ 11dac767f1914f6e21051a312c63cc434fb5db79 3958 main/binary-amd64/Packages
+ 1d8540d945c9d0bd5b127c98d4be5474badb29de 1517 main/binary-amd64/Packages.gz
  bf3d7406eb532a18d21ae1f2842efe338b72939d 135 main/binary-amd64/Release
 SHA256:
- e85636a84171573f44a0d9d0bed5d0a93b1a8a1b8b2e60bcad042cfef5ba3863 1737 main/binary-amd64/Packages
- f15abbd9845154661b92c2bdf6ff460060407775f639c60368ab7e22e9d6d12f 715 main/binary-amd64/Packages.gz
+ b07d2c4149bb5d8eac746e638c1ad40ba9e91db1ba612f4796ca7b273a2b6d9b 3958 main/binary-amd64/Packages
+ 7414f6ed28bd9a40247b7fffe7d9cb86d778880500bb95fa4082805292f3e3bc 1517 main/binary-amd64/Packages.gz
  bfe8239f2d9571869c9c5b36269575ba7ee4cba3f36567edb3f575ade3111988 135 main/binary-amd64/Release

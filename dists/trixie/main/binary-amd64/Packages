@@ -1,3 +1,57 @@
+Package: airsailer
+Version: 0.1.0-1~trixie
+Architecture: amd64
+Installed-Size: 20
+Depends: airsailer-agent (= 0.1.0-1~trixie), airsailer-control (= 0.1.0-1~trixie)
+Maintainer: Airsailer <support@airsailer.io>
+Homepage: https://airsailer.io
+Priority: optional
+Section: metapackages
+Filename: pool/main/a/airsailer/airsailer_0.1.0-1~trixie_amd64.deb
+Size: 1088
+SHA256: a7e25db99ff2677b33525ddd49e19a465de1bb4bdb1478695da4b5fd387d8b23
+SHA1: e132e3339810561549db51a123dc2109e4a0ad86
+MD5sum: 8b5b2b0d2fca320126ebe651163e2b36
+Description: Airsailer cloud orchestrator (agent + control plane meta-package)
+ Convenience meta-package that installs both airsailer-agent and
+ airsailer-control at matching versions for single-server deployments.
+
+Package: airsailer-agent
+Version: 0.1.0-1~trixie
+Architecture: amd64
+Installed-Size: 1380
+Depends: lxc, lxcfs, nginx, lvm2, thin-provisioning-tools, iproute2, nftables, openssl, e2fsprogs
+Maintainer: Airsailer <support@airsailer.io>
+Homepage: https://airsailer.io
+Priority: optional
+Section: admin
+Filename: pool/main/a/airsailer-agent/airsailer-agent_0.1.0-1~trixie_amd64.deb
+Size: 475040
+SHA256: ae741697feaf3e9f7777825979120f99369a3f33c244f8c00ab4e99dff4d00c8
+SHA1: dcb9dc452ce316dd540a44e4588bbd44d34527de
+MD5sum: 741c49b61aedc785c53bb2bac25dc7c7
+Description: Airsailer single-node LXC and Nginx agent
+ Manages LXC system containers (via liblxc and LXCFS), LVM thin-pool storage,
+ host network routing, and Nginx HA proxy reconciliation for Airsailer nodes.
+
+Package: airsailer-control
+Version: 0.1.0-1~trixie
+Architecture: amd64
+Installed-Size: 2740
+Depends: openssl, ca-certificates
+Maintainer: Airsailer <support@airsailer.io>
+Homepage: https://airsailer.io
+Priority: optional
+Section: admin
+Filename: pool/main/a/airsailer-control/airsailer-control_0.1.0-1~trixie_amd64.deb
+Size: 1038264
+SHA256: d75f4c9179b5d3463e31174d5d545f9a42dccc811248a99b09ec27e382fc994a
+SHA1: b028e47071a37cd091099e49cd715b19c16aa342
+MD5sum: 99517f3b7567215581ca0b6ca5d703ad
+Description: Airsailer multi-node control plane and Admin Web UI
+ Central control plane, REST API, SQLite WAL state store, TOTP 2FA authentication,
+ TLS certificate management, and embedded Admin Web UI for Airsailer clusters.
+
 Package: lxc
 Version: 1:7.0.0-airsailer4~trixie
 License: unknown
