@@ -1,0 +1,17 @@
+[Unit]
+Description=Airsailer Node Agent (LXC + Nginx Reconciler)
+Documentation=https://github.com/airsailer/airsailer
+After=network-online.target lxcfs.service nginx.service
+Wants=network-online.target lxcfs.service
+ConditionPathExists=/etc/airsailer/agent.json
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/airsailer-agent serve --config=/etc/airsailer/agent.json
+Restart=on-failure
+RestartSec=3
+LimitNOFILE=65536
+KillMode=process
+
+[Install]
+WantedBy=multi-user.target
