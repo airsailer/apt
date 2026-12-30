@@ -67,10 +67,10 @@ jobs:
         env:
           AVANT_VER: ${{ inputs.avant_version }}
         run: |
-          curl -fsSL "https://github.com/avant-lang/avant/releases/download/${AVANT_VER}/avant-${AVANT_VER}-linux-x86_64.tar.gz" -o /tmp/avant.tar.gz
+          curl -fsSL --retry 5 --retry-all-errors "https://github.com/avant-lang/avant/releases/download/${AVANT_VER}/avant-linux-x86_64.tar.gz" -o /tmp/avant.tar.gz
           mkdir -p /opt/avant
           tar -xzf /tmp/avant.tar.gz -C /opt/avant --strip-components=1
-          /opt/avant/bin/avant version
+          /opt/avant/avant version
 
       - name: Checkout Airsailer Source
         uses: actions/checkout@v4
@@ -82,9 +82,9 @@ jobs:
       - name: Build airsailer-agent and airsailer-control
         run: |
           cd airsailer-src
-          /opt/avant/bin/avant fetch
-          /opt/avant/bin/avant compile agent/main.av ../airsailer-agent --release --cpu=baseline
-          /opt/avant/bin/avant compile control/main.av ../airsailer-control --release --cpu=baseline
+          /opt/avant/avant fetch
+          /opt/avant/avant compile agent/main.av ../airsailer-agent --release --cpu=baseline
+          /opt/avant/avant compile control/main.av ../airsailer-control --release --cpu=baseline
 
       - name: Package .deb Files
         env:
