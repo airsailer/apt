@@ -6,7 +6,7 @@ on:
       airsailer_ref:
         description: "Git ref (branch or tag) of airsailer/airsailer to build"
         required: true
-        default: "mvp"
+        default: "v0.1.0"
       package_version:
         description: "Debian package version (e.g. 0.1.0-1)"
         required: true
@@ -14,7 +14,7 @@ on:
       avant_version:
         description: "Avant compiler release tag"
         required: true
-        default: "v0.88.0"
+        default: "v0.89.0"
 
 permissions:
   contents: read
@@ -67,9 +67,11 @@ jobs:
         env:
           AVANT_VER: ${{ inputs.avant_version }}
         run: |
-          curl -fsSL --retry 5 --retry-all-errors "https://github.com/avant-lang/avant/releases/download/${AVANT_VER}/avant-linux-x86_64.tar.gz" -o /tmp/avant.tar.gz
+          curl -fsSL --retry 5 --retry-all-errors "https://github.com/avant-lang/avant/releases/download/${AVANT_VER}/avant-linux-x86_64.tar.gz" -o /tmp/avant-linux-x86_64.tar.gz
+          curl -fsSL --retry 5 --retry-all-errors "https://github.com/avant-lang/avant/releases/download/${AVANT_VER}/avant-linux-x86_64.tar.gz.sha256" -o /tmp/avant-linux-x86_64.tar.gz.sha256
+          (cd /tmp && sha256sum -c avant-linux-x86_64.tar.gz.sha256)
           mkdir -p /opt/avant
-          tar -xzf /tmp/avant.tar.gz -C /opt/avant --strip-components=1
+          tar -xzf /tmp/avant-linux-x86_64.tar.gz -C /opt/avant --strip-components=1
           /opt/avant/avant version
 
       - name: Checkout Airsailer Source
@@ -178,5 +180,5 @@ jobs:
           git config user.email "github-actions[bot]@users.noreply.github.com"
 
           git add .
-          git commit -m "Publish airsailer-agent & airsailer-control (${PKG_VER}) for Noble & Trixie" || echo "No changes to commit"
+          git commit -m "Publish airsailer, airsailer-agent & airsailer-control (${PKG_VER}) for Noble & Trixie" || echo "No changes to commit"
           git push -u origin gh-pages

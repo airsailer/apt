@@ -119,10 +119,46 @@ EOF
   echo "Built ${OUT_DEB}"
 }
 
+build_meta_deb() {
+  STAGE="${WORK_DIR}/airsailer"
+  install -d -m 0755 "${STAGE}/DEBIAN" "${STAGE}/usr/share/doc/airsailer"
+  cat > "${STAGE}/usr/share/doc/airsailer/README" <<EOF
+Airsailer all-in-one meta-package.
+Installs both airsailer-agent and airsailer-control in lockstep for single-node
+or co-located deployments. For dedicated compute nodes, install airsailer-agent
+alone; for dedicated control-plane nodes, install airsailer-control alone.
+EOF
+  chmod 0644 "${STAGE}/usr/share/doc/airsailer/README"
+
+  INST_SIZE="$(du -sk "${STAGE}/usr" | awk '{s+=$1} END {print s}')"
+  cat > "${STAGE}/DEBIAN/control" <<EOF
+Package: airsailer
+Version: ${DEB_VERSION}
+Section: metapackages
+Priority: optional
+Architecture: ${ARCH}
+Installed-Size: ${INST_SIZE}
+Depends: airsailer-agent (= ${DEB_VERSION}), airsailer-control (= ${DEB_VERSION})
+Maintainer: Airsailer <support@airsailer.io>
+Homepage: https://airsailer.io
+Description: Airsailer cloud orchestrator (agent + control plane meta-package)
+ Convenience meta-package that installs both airsailer-agent and
+ airsailer-control at matching versions for single-server deployments.
+EOF
+
+  OUT_DEB="${OUT_DIR}/airsailer_${DEB_VERSION}_${ARCH}.deb"
+  dpkg-deb --root-owner-group --build "${STAGE}" "${OUT_DEB}"
+  echo "Built ${OUT_DEB}"
+}
+
 if [ -n "${AGENT_BIN}" ]; then
   build_agent_deb
 fi
 
 if [ -n "${CONTROL_BIN}" ]; then
   build_control_deb
+fi
+
+if [ -n "${AGENT_BIN}" ] && [ -n "${CONTROL_BIN}" ]; then
+  build_meta_deb
 fi

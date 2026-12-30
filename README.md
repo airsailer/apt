@@ -8,6 +8,7 @@ This repository provides up-to-date packages specifically tuned for the Airsaile
 * `lxc` (7.0 LTS branch — Custom build with strict security features enabled)
 * `lxcfs` (7.0 LTS branch — configured with `--enable-loadavg --enable-cfs`)
 * `lxc-templates` (3.0.4)
+* `airsailer` (Meta-package installing both `airsailer-agent` and `airsailer-control` at matching versions for single-server deployments)
 * `airsailer-agent` (Single-node LXC + Nginx agent with systemd service and weekly `fstrim` timer)
 * `airsailer-control` (Multi-node control plane, REST API, and embedded Admin Web UI with hardened systemd service)
 
@@ -36,10 +37,14 @@ echo "deb [arch=amd64 signed-by=/usr/share/keyrings/airsailer-archive-keyring.gp
 ### 3. Update APT and Install Packages
 ```bash
 sudo apt update
-# Install on every compute node:
-sudo apt install lxc lxcfs airsailer-agent
 
-# Install on the control plane host (can also be co-located on a single node):
+# Single-server / all-in-one install (agent + control plane):
+sudo apt install airsailer
+
+# Dedicated compute node only:
+sudo apt install airsailer-agent
+
+# Dedicated control-plane node only:
 sudo apt install airsailer-control
 ```
 
