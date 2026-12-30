@@ -1,19 +1,19 @@
 Origin: Airsailer
 Label: Airsailer Packages
 Codename: noble
-Date: Wed, 30 Dec 2026 19:13:28 UTC
+Date: Wed, 30 Dec 2026 22:23:47 UTC
 Architectures: amd64
 Components: main
 Description: Airsailer Official Repository (Ubuntu 24.04)
 MD5Sum:
- e38716cae4641af707892df29c1dc8a8 3943 main/binary-amd64/Packages
- d25c3489e8fe507865e20bcba7c65b0a 1512 main/binary-amd64/Packages.gz
+ 5d8b6bc123bf88cf10223a228b4e4f5e 3944 main/binary-amd64/Packages
+ 7fcbd99562f822159c6a6ac3d93e746e 1513 main/binary-amd64/Packages.gz
  62dbe0c56dc41cc29ad6fc5120933373 123 main/binary-amd64/Release
 SHA1:
- 3b7358d47a29a3909179bf23a638049d5b931a2f 3943 main/binary-amd64/Packages
- 642ffddd968b7fcf7ceb52bf2355a131b6df6e85 1512 main/binary-amd64/Packages.gz
+ e21eed657c99e280a4ea095077a96e6659fbe64a 3944 main/binary-amd64/Packages
+ 70aa7356c3b35bd3c7ea38b1f980fd711be2e91d 1513 main/binary-amd64/Packages.gz
  60f256a5874de1483a98464f94f25f86ced7c75c 123 main/binary-amd64/Release
 SHA256:
- 8c52da1319b1d41ce244c554cf575cdf98d71bffa022e473ce9fd8ce6dc888c1 3943 main/binary-amd64/Packages
- 0453c6a5cadd8c0b4939688d5f6b3f0687995a54291e894e06e3e985753af054 1512 main/binary-amd64/Packages.gz
+ 9dfbb8f6569651e7059b451d13036f14c98dda31620f75e6197aa631455ebaeb 3944 main/binary-amd64/Packages
+ eb2dbee06e5a414a880059527f348e15d2dcb6f8629af845ace0c0d520dd8d62 1513 main/binary-amd64/Packages.gz
  b96084512b13cead597ab7cb3cb7588fd29d8f5d70ae0a51105a8f6780046bd0 123 main/binary-amd64/Release
